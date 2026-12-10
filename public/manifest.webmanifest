@@ -1,0 +1,13 @@
+{
+  "name": "StayNest Partner",
+  "short_name": "StayNest",
+  "description": "Register your property, recharge your wallet and manage bookings.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FAF3E7",
+  "theme_color": "#C0272D",
+  "icons": [
+    { "src": "assets/logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

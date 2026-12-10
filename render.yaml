@@ -1,0 +1,30 @@
+# Render Blueprint: New + > Blueprint > pick your GitHub repo. Render reads this file.
+services:
+  - type: web
+    name: staynest-partner
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: NODE_ENV
+        value: production
+      - key: APP_SECRET          # signs OTP hashes; Render generates a random value
+        generateValue: true
+      - key: ADMIN_TOKEN         # password for /admin; copy it from Render > Environment
+        generateValue: true
+      - key: TURSO_DATABASE_URL  # you paste these two (see README step 1)
+        sync: false
+      - key: TURSO_AUTH_TOKEN
+        sync: false
+      # ---- client-demo defaults. Switch these three for real owners (README: "Go live") ----
+      - key: OTP_MODE
+        value: demo
+      - key: DEMO_ENABLED
+        value: "true"
+      - key: AUTO_APPROVE
+        value: "true"
